@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<meta name="description" content="لعبة جواد XO — العب ضد الذكاء الاصطناعي أو تحدَّ صديقك على نفس الهاتف.">
+<title>جواد XO | لعبة إكس أو</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#090d18;--panel:rgba(18,25,43,.82);--line:rgba(255,255,255,.1);--muted:#9ba8c1;--white:#f5f7ff;--cyan:#5de1e6;--violet:#9b83ff;--gold:#ffd477}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--white);font-family:Cairo,system-ui,sans-serif;background:radial-gradient(ellipse at 15% 12%,#25204d 0,transparent 34%),radial-gradient(ellipse at 85% 82%,#123b4b 0,transparent 32%),linear-gradient(145deg,#080c17,#10172a 60%,#090d18);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent)}
+button{font:inherit;cursor:pointer}.app{width:min(100% - 30px,900px);margin:auto;padding:24px 0 36px;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:34px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#09101b;font-size:25px;font-weight:900;box-shadow:0 8px 30px #5de1e633}.brand strong{font-size:19px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:-4px}
+.icon-btn{border:1px solid var(--line);background:#ffffff09;color:white;width:44px;height:44px;border-radius:14px;font-size:19px;transition:.2s}.icon-btn:hover{background:#ffffff18;transform:translateY(-2px)}
+.hero{text-align:center;margin:0 auto 27px;max-width:650px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(31px,6vw,52px);line-height:1.25;margin:8px 0 10px;font-weight:900}.gradient{background:linear-gradient(90deg,var(--cyan),#b6a4ff 70%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);margin:0;font-size:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:clamp(17px,4vw,30px);box-shadow:0 24px 80px #0005;backdrop-filter:blur(18px)}
+.mode-title{text-align:center;font-size:17px;margin:0 0 17px}.modes{display:grid;grid-template-columns:1fr 1fr;gap:13px}.mode-card{min-height:132px;border:1px solid var(--line);background:#ffffff06;border-radius:20px;color:white;text-align:right;padding:18px;transition:.22s}.mode-card:hover{border-color:#8e8aff88;transform:translateY(-3px);background:#ffffff0c}.mode-icon{font-size:27px;display:block;margin-bottom:8px}.mode-card b{font-size:16px}.mode-card small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.game{display:none}.game.active{display:block}.setup{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}.back{background:transparent;border:0;color:var(--muted);padding:7px 0}.back:hover{color:white}.level-wrap{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.level{background:#ffffff0b;color:white;border:1px solid var(--line);padding:8px 12px;border-radius:11px;outline:none}.level option{background:#11182a}
+.scorebar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:8px 0 18px}.player{border:1px solid var(--line);border-radius:15px;padding:10px 13px;text-align:center;background:#ffffff06}.player.active{border-color:#5de1e688;background:#5de1e610;box-shadow:0 0 25px #5de1e611}.player span{display:block;font-size:23px;font-weight:900;line-height:1.2}.player small{color:var(--muted);font-size:11px}.score{font-size:13px;color:var(--muted);text-align:center}.status{text-align:center;color:var(--muted);font-size:14px;min-height:27px;margin:0 0 14px}.board{width:min(100%,390px);margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;direction:ltr}.cell{aspect-ratio:1;border:1px solid #ffffff14;border-radius:19px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);color:white;font-size:clamp(42px,12vw,72px);font-weight:900;display:grid;place-items:center;transition:.15s}.cell:enabled:hover{background:#ffffff13;border-color:#9b83ff99;transform:scale(1.025)}.cell.x{color:var(--cyan);text-shadow:0 0 22px #5de1e655}.cell.o{color:var(--violet);text-shadow:0 0 22px #9b83ff55}.cell.win{background:#ffd47720;border-color:var(--gold)}
+.actions{display:flex;justify-content:center;gap:10px;margin-top:20px;flex-wrap:wrap}.primary,.secondary{border:0;border-radius:13px;padding:11px 22px;font-weight:800}.primary{background:linear-gradient(100deg,var(--cyan),#a9a0ff);color:#101426;box-shadow:0 8px 25px #5de1e622}.secondary{background:#ffffff0b;border:1px solid var(--line);color:white}.primary:hover,.secondary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+footer{text-align:center;color:#77839c;font-size:11px;margin-top:25px}
+.overlay{position:fixed;inset:0;background:#050813d9;backdrop-filter:blur(12px);display:grid;place-items:center;padding:20px;z-index:5}.welcome{width:min(100%,430px);text-align:center;background:linear-gradient(145deg,#1a2340,#11182a);border:1px solid #ffffff1c;border-radius:27px;padding:32px 25px;box-shadow:0 30px 100px #0009}.welcome .big{font-size:45px}.welcome h2{font-size:25px;margin:8px 0}.welcome p{color:var(--muted);font-size:13px;line-height:1.9;margin:0 0 20px}
+.modal{display:none;position:fixed;inset:0;background:#050813c9;backdrop-filter:blur(8px);z-index:6;place-items:center;padding:18px}.modal.show{display:grid}.settings{width:min(100%,390px);background:#151e33;border:1px solid var(--line);border-radius:23px;padding:23px}.settings h3{margin:0 0 18px}.setting-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}.switch{accent-color:#7e8dff;width:19px;height:19px}
+@media(max-width:520px){.app{width:min(100% - 22px,900px);padding-top:15px}.hero{margin-bottom:20px}.modes{grid-template-columns:1fr}.mode-card{min-height:105px}.panel{border-radius:21px}.board{gap:8px}.cell{border-radius:15px}.scorebar{gap:6px}.player{padding:9px 5px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">XO</div><div><strong>جواد XO</strong><small>اللعبة تبدأ من هنا</small></div></div><button class="icon-btn" id="settingsBtn" aria-label="الإعدادات" title="الإعدادات">⚙</button></header>
+<section class="hero"><div class="eyebrow">تحدَّ ذكاءك • اصنع الفوز</div><h1>مرحباً بك في <span class="gradient">جواد XO</span></h1><p>لعبة إكس أو بتصميم أنيق. اختر منافسك وابدأ التحدي!</p></section>
+<main class="panel">
+<section id="home"><h2 class="mode-title">كيف تريد اللعب؟</h2><div class="modes">
+<button class="mode-card" id="aiMode"><span class="mode-icon">🤖</span><b>اللعب ضد الذكاء الاصطناعي</b><small>تحدَّ الكمبيوتر واختر مستوى الصعوبة</small></button>
+<button class="mode-card" id="friendMode"><span class="mode-icon">👥</span><b>اللعب مع صديق</b><small>لاعبان على نفس الهاتف — بدون إنترنت</small></button>
+</div></section>
+<section class="game" id="game">
+<div class="setup"><button class="back" id="backBtn">← العودة للقائمة</button><label class="level-wrap" id="levelWrap">الصعوبة <select class="level" id="difficulty"><option value="easy">سهل</option><option value="medium" selected>متوسط</option><option value="hard">صعب</option></select></label></div>
+<div class="scorebar"><div class="player active" id="p1"><span class="gradient">X</span><small id="name1">أنت</small></div><div class="score" id="score">0 : 0</div><div class="player" id="p2"><span style="color:var(--violet)">O</span><small id="name2">الكمبيوتر</small></div></div>
+<p class="status" id="status" aria-live="polite">دور اللاعب X</p><div class="board" id="board" aria-label="لوحة اللعب"></div>
+<div class="actions"><button class="primary" id="restart">إعادة اللعب ↻</button><button class="secondary" id="changeMode">تغيير نمط اللعب</button></div>
+</section>
+</main><footer>تم إنشاء هذا الموقع بواسطة ويرق محمد جواد · © 2026</footer>
+</div>
+<div class="overlay" id="welcome"><div class="welcome"><div class="big">✦</div><div class="eyebrow">أهلاً وسهلاً</div><h2>مرحباً بكم في لعبة <span class="gradient">X O</span></h2><p>استعدوا لتحدي ممتع! العب ضد الذكاء الاصطناعي أو شارك صديقك اللعب على نفس الهاتف.</p><div style="color:#c4cde0;font-size:12px;margin:-7px 0 18px">تم إنشاء اللعبة بواسطة <strong style="color:#5de1e6">ويرق محمد جواد</strong></div><button class="primary" id="startBtn">هيا نلعب</button></div></div>
+<div class="modal" id="settingsModal"><div class="settings"><div style="display:flex;justify-content:space-between;align-items:center"><h3>⚙ إعدادات اللعبة</h3><button class="icon-btn" id="closeSettings">✕</button></div><div class="setting-row"><span>الموسيقى</span><span style="color:var(--muted)">متوقفة — لا توجد موسيقى</span></div><div class="setting-row"><span>اهتزاز عند الفوز</span><input class="switch" type="checkbox" id="vibration" checked></div><div class="setting-row"><span>إظهار رسالة الترحيب عند الفتح</span><input class="switch" type="checkbox" id="showWelcome" checked></div><button class="primary" id="doneSettings" style="width:100%;margin-top:18px">حفظ وإغلاق</button></div></div>
+<script>
+const $=id=>document.getElementById(id);
+let mode='ai', board=Array(9).fill(''), turn='X', over=false, scoreX=0,scoreO=0,showWelcome=true;
+const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function start(m){mode=m;board=Array(9).fill('');turn='X';over=false;$('home').style.display='none';$('game').classList.add('active');$('levelWrap').style.display=m==='ai'?'flex':'none';$('name1').textContent=m==='ai'?'أنت':'اللاعب 1';$('name2').textContent=m==='ai'?'الذكاء الاصطناعي':'اللاعب 2';$('status').textContent='دور اللاعب X';render();updatePlayers()}
+function render(){const b=$('board');b.innerHTML='';board.forEach((v,i)=>{let c=document.createElement('button');c.className='cell '+(v==='X'?'x':v==='O'?'o':'');c.textContent=v;c.disabled=!!v||over||(mode==='ai'&&turn==='O');c.setAttribute('aria-label',`المربع ${i+1} ${v||'فارغ'}`);c.onclick=()=>move(i);b.append(c)})}
+function winner(a=board){for(const line of wins){const [x,y,z]=line;if(a[x]&&a[x]===a[y]&&a[y]===a[z])return {mark:a[x],line}}return a.every(Boolean)?{mark:'draw',line:[]}:null}
+function move(i){if(board[i]||over)return;board[i]=turn;const result=winner();if(result){finish(result);return}turn=turn==='X'?'O':'X';$('status').textContent=mode==='ai'&&turn==='O'?'الذكاء الاصطناعي يفكر...':`دور اللاعب ${turn}`;updatePlayers();render();if(mode==='ai'&&turn==='O')setTimeout(aiMove,420)}
+function finish(r){over=true;if(r.mark==='X')scoreX++;else if(r.mark==='O')scoreO++;$('score').textContent=`${scoreX} : ${scoreO}`;$('status').textContent=r.mark==='draw'?'تعادل! مباراة جميلة.':`الفائز هو ${r.mark==='X'?(mode==='ai'?'أنت':'اللاعب 1'):(mode==='ai'?'الذكاء الاصطناعي':'اللاعب 2')} 🎉`;r.line.forEach(i=>$('board').children[i]?.classList.add('win'));if($('vibration').checked&&navigator.vibrate)navigator.vibrate([100,50,100]);render();r.line.forEach(i=>$('board').children[i]?.classList.add('win'))}
+function updatePlayers(){$('p1').classList.toggle('active',turn==='X'&&!over);$('p2').classList.toggle('active',turn==='O'&&!over)}
+function aiMove(){if(over||turn!=='O')return;let i,level=$('difficulty').value;if(level==='easy'){i=randomMove()}else if(level==='medium'){i=Math.random()<.35?randomMove():bestMove(false)}else{i=bestMove(true)}if(i!=null)move(i)}
+function randomMove(){let a=board.map((v,i)=>v?null:i).filter(v=>v!==null);return a[Math.floor(Math.random()*a.length)]}
+function bestMove(perfect){let best=-Infinity,choice=null;for(let i=0;i<9;i++){if(board[i])continue;board[i]='O';let s=minimax(board,0,false);board[i]='';if(s>best){best=s;choice=i}}if(!perfect&&Math.random()<.22)return randomMove();return choice}
+function minimax(a,depth,isMax){let r=winner(a);if(r)return r.mark==='O'?10-depth:r.mark==='X'?depth-10:0;let best=isMax?-Infinity:Infinity;for(let i=0;i<9;i++){if(a[i])continue;a[i]=isMax?'O':'X';let s=minimax(a,depth+1,!isMax);a[i]='';best=isMax?Math.max(best,s):Math.min(best,s)}return best}
+function reset(){board=Array(9).fill('');turn='X';over=false;$('status').textContent='دور اللاعب X';updatePlayers();render()}
+function home(){ $('game').classList.remove('active');$('home').style.display='block';}
+$('aiMode').onclick=()=>start('ai');$('friendMode').onclick=()=>start('friend');$('backBtn').onclick=home;$('changeMode').onclick=home;$('restart').onclick=reset;
+$('startBtn').onclick=()=>{$('welcome').style.display='none'};$('settingsBtn').onclick=()=>$('settingsModal').classList.add('show');$('closeSettings').onclick=$('doneSettings').onclick=()=>$('settingsModal').classList.remove('show');
+$('showWelcome').onchange=e=>showWelcome=e.target.checked;
+if(!showWelcome)$('welcome').style.display='none';
+</script>
+</body></html>
